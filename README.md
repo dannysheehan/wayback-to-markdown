@@ -137,3 +137,9 @@ mimetype: "text/html"
 - The generated Markdown is best-effort. Old WordPress themes, plugins, comments, sidebars, and archive pages vary widely.
 - The raw HTML is kept so extraction rules can be improved later without re-downloading.
 - Query-string variants are preserved as separate pages and given stable hash suffixes when they would otherwise collide.
+
+## AI-assisted development
+
+The maintainer has used AI tools to help develop this project and update
+its documentation. The maintainer decides which changes to merge and
+remains responsible for the project.
