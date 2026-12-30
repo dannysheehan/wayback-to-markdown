@@ -6,6 +6,7 @@ import urllib.error
 import urllib.parse
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 import wayback_to_markdown as wtm
 
@@ -80,6 +81,13 @@ class WaybackToMarkdownTests(unittest.TestCase):
         self.assertEqual(second.parent, Path("."))
         self.assertTrue(second.name.startswith("home-page-"))
         self.assertEqual(second.suffix, ".md")
+
+    def test_html_to_markdown_without_beautifulsoup(self) -> None:
+        with patch.object(wtm, "BeautifulSoup", None):
+            title, body = wtm.html_to_markdown("<title>Archive</title><p>One &amp; two</p>")
+
+        self.assertEqual(title, "Archive")
+        self.assertIn("One & two", body)
 
     def test_html_to_markdown_prefers_wordpress_entry_content(self) -> None:
         if wtm.BeautifulSoup is None:
