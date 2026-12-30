@@ -17,7 +17,7 @@ The tool is designed for long-running archive jobs where the Wayback Machine may
 
 ## Requirements
 
-Python 3.10+.
+Python 3.11.5 or newer is required for Soup Sieve 4, the CSS selector engine used by Beautiful Soup.
 
 Optional but recommended:
 
@@ -43,7 +43,7 @@ uv run ruff format --check .
 uv run python -m unittest discover -s tests -v
 ```
 
-The GitHub Actions workflow runs the same lint, format, and unit test checks on Python 3.10, 3.11, and 3.12.
+The GitHub Actions workflow runs the same lint, format, and unit test checks on Python 3.11, 3.12, 3.13, and 3.14.
 
 ## Usage
 
